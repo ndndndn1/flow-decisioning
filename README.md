@@ -1,0 +1,21 @@
+# career-decisioning
+
+        Scoring, ranking, matching, recommendation, forecasting, and optimization.
+
+        Modules:
+
+        - `score-rank`
+- `match-recommend`
+- `forecast-optimize`
+
+        Every module accepts `{"module": "...", "input": {...}, "run_id": "optional"}`
+        through `POST /v1/run`; `GET /healthz` reports readiness. The runtime is deterministic and
+        has no network or model dependency. `coverage.json` contains only capability IDs and an
+        immutable corpus snapshot ID—never private job-posting text or MongoDB identifiers.
+
+        ```bash
+        uv sync --extra dev
+        uv run pytest
+        uv run ruff check .
+        docker compose up --build
+        ```

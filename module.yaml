@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "career-decisioning",
+  "modules": [
+    {
+      "id": "score-rank",
+      "entrypoint": "POST /v1/run"
+    },
+    {
+      "id": "match-recommend",
+      "entrypoint": "POST /v1/run"
+    },
+    {
+      "id": "forecast-optimize",
+      "entrypoint": "POST /v1/run"
+    }
+  ],
+  "contracts": {
+    "run": "career-service-core/contracts-core@1.0.0",
+    "lineage": "OpenLineage 2.0.2"
+  },
+  "data_policy": "public-safe synthetic inputs only"
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.1.0",
+  "package_version": "0.2.0",
+  "repository": "flow-decisioning",
+  "modules": [
+    {
+      "id": "score-rank",
+      "module_ref": "flow-decisioning/score-rank@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "score_field": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "rank"
+              ]
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "items"
+        ]
+      },
+      "schema_hash": "sha256:276a545e192f48c67f9d7f5247961de3e20001dc7276bed4c3c67b0a6a8d6843"
+    },
+    {
+      "id": "match-recommend",
+      "module_ref": "flow-decisioning/match-recommend@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {},
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "features"
+              ]
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {},
+                "similarity": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "similarity"
+              ]
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "matches"
+        ]
+      },
+      "schema_hash": "sha256:164643f13c9e129b88f7eaf74c03e00d3577f1953e5902bbf6f4fdda5ff58e0b"
+    },
+    {
+      "id": "forecast-optimize",
+      "module_ref": "flow-decisioning/forecast-optimize@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "window": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "objective": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "forecast": {
+            "type": "number"
+          },
+          "best_option": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "forecast",
+          "best_option"
+        ]
+      },
+      "schema_hash": "sha256:a24aa62b00401b47f94e3b17f547549eb52d51c60b4ee2b1df53fafef84e4ca8"
+    }
+  ]
+}

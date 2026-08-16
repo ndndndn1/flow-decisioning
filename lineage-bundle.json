@@ -2,36 +2,36 @@
   "eventType": "COMPLETE",
   "eventTime": "2026-08-13T00:00:00Z",
   "run": {
-    "runId": "bootstrap-career-decisioning",
+    "runId": "bootstrap-flow-decisioning",
     "facets": {
-      "career.flowprint": {
-        "traceId": "bootstrap-career-decisioning"
+      "flow.flowprint": {
+        "traceId": "bootstrap-flow-decisioning"
       }
     }
   },
   "job": {
-    "namespace": "career.modules",
-    "name": "career-decisioning"
+    "namespace": "flow.modules",
+    "name": "flow-decisioning"
   },
   "inputs": [
     {
-      "namespace": "career",
-      "name": "requirements-v2"
+      "namespace": "flow",
+      "name": "workflow-input"
     }
   ],
   "outputs": [
     {
-      "namespace": "career.modules",
+      "namespace": "flow.modules",
       "name": "score-rank"
     },
     {
-      "namespace": "career.modules",
+      "namespace": "flow.modules",
       "name": "match-recommend"
     },
     {
-      "namespace": "career.modules",
+      "namespace": "flow.modules",
       "name": "forecast-optimize"
     }
   ],
-  "producer": "https://github.com/ndndndn1/career-decisioning"
+  "producer": "https://github.com/ndndndn1/flow-decisioning"
 }
